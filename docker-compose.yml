@@ -1,0 +1,9 @@
+services:
+  papra:
+    image: 
+corentinth/papra
+:
+26.7.1-rootless
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai

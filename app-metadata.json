@@ -1,0 +1,13 @@
+{
+  "name": "Papra",
+  "source": "https://papra.app",
+  "docker_image": "corentinth/papra:26.7.1-rootless",
+  "version": "26.7.1-rootless",
+  "repository": "https://github.com/waskevin/tnas-app-papra",
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "description": "Papra container application prepared for TerraMaster TOS",
+  "submission_status": "not_submitted"
+}
