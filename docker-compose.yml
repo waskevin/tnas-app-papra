@@ -1,6 +1,12 @@
 services:
   papra:
-    image: corentinth/papra:26.7.1-rootless
+    image: corentinth/papra:26.7.1-root
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      AUTH_SECRET: replace-with-a-random-secret-0123456789abcdef0123456789abcdef
+      APP_BASE_URL: http://localhost:10573
+    ports:
+      - "10573:1221"
+    volumes:
+      - ./app-data:/app/app-data

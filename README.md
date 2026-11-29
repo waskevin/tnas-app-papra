@@ -4,10 +4,10 @@ TOS 应用仓库说明：Papra 的容器化部署与应用中心打包准备。
 
 ## 应用简介
 
-Papra 是一个可在自有 NAS 上运行的容器应用。
+Papra 是一个自托管文档管理与归档平台，支持 OCR/文本提取、全文搜索、标签和文档存储。
 
 - 上游项目：https://papra.app
-- Docker 镜像：corentinth/papra:26.7.1-rootless
+- Docker 镜像：corentinth/papra:26.7.1-root
 - 项目仓库：https://github.com/waskevin/tnas-app-papra
 
 ## 双架构支持
@@ -17,19 +17,20 @@ Papra 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 26.7.1-rootless，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 26.7.1-root，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name papra --restart unless-stopped -e TZ=Asia/Shanghai corentinth/papra:26.7.1-rootless
+docker compose up -d
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- WebUI 由容器 1221 提供，TOS 入口映射为宿主 10573→1221；`AUTH_SECRET` 必须在实际部署时替换。
+- `./app-data:/app/app-data` 持久化数据库和文档文件，rootful 变体用于兼容 TOS 首次创建的 root-owned NAS 目录。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -45,6 +46,7 @@ docker run -d --name papra --restart unless-stopped -e TZ=Asia/Shanghai corentin
 
 - 上游：https://papra.app
 - 镜像：https://hub.docker.com/r/corentinth/papra
+- 官方 Docker Compose 文档：https://docs.papra.app/self-hosting/using-docker-compose/
 
 
 ## 仓库文件
