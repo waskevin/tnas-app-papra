@@ -47,7 +47,6 @@ docker compose up -d
 - 镜像：https://hub.docker.com/r/corentinth/papra
 - 官方 Docker Compose 文档：https://docs.papra.app/self-hosting/using-docker-compose/
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
